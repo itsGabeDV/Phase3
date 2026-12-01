@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero p-4 p-md-5 rounded-4 mb-4">
+  <p class="text-warning text-uppercase fw-semibold mb-2">Your next favorite story</p>
+  <h1 class="display-5 fw-bold">Track what you watch.</h1>
+  <p class="lead text-secondary">Browse 50 movies and shows, build watchlists, and share reviews.</p>
+  <form class="row g-2 mt-3" method="get">
+    <div class="col-md-7"><input class="form-control form-control-lg" name="q" value="{{ q }}" placeholder="Search titles..."></div>
+    <div class="col-md-3"><select class="form-select form-select-lg" name="type"><option value="">All types</option><option value="Movie" {% if media_type=='Movie' %}selected{% endif %}>Movies</option><option value="TV Show" {% if media_type=='TV Show' %}selected{% endif %}>TV Shows</option></select></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-warning btn-lg">Search</button></div>
+  </form>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0">Browse media</h2><span class="text-secondary">{{ media|length }} result{{ '' if media|length == 1 else 's' }}</span></div>
+<div class="row g-3">
+{% for item in media %}
+  <div class="col-md-6 col-lg-4"><a class="card media-card h-100 text-decoration-none" href="{{ url_for('media_detail', media_id=item.m_id) }}"><div class="card-body">
+    <div class="d-flex justify-content-between"><span class="badge text-bg-secondary">{{ item.m_type }}</span><span class="rating">★ {{ item.average_rating or '—' }}</span></div>
+    <h3 class="h5 mt-3 text-light">{{ item.m_title }}</h3><p class="small text-secondary mb-2">{{ item.m_year or 'Year unknown' }}{% if item.m_director %} · {{ item.m_director }}{% endif %}</p>
+    <p class="card-text text-secondary clamp">{{ item.m_description or 'No description available.' }}</p>
+    <span class="small text-secondary">{{ item.review_count }} review{{ '' if item.review_count == 1 else 's' }}</span>
+  </div></a></div>
+{% else %}<p class="text-secondary">No media matched your search.</p>{% endfor %}
+</div>
+{% endblock %}

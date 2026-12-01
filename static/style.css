@@ -1,0 +1,13 @@
+:root { --surface: #17191d; --surface-2: #202329; }
+body { background: #0e0f12; color: #f4f4f5; min-height: 100vh; }
+.navbar { background: rgba(14,15,18,.94); backdrop-filter: blur(10px); }
+.hero { background: radial-gradient(circle at top right, #4a3710, transparent 38%), linear-gradient(135deg,#1d2026,#17191d); border: 1px solid #343840; }
+.card { background: var(--surface); border-color: #30343b; }
+.media-card { transition: transform .16s ease, border-color .16s ease; }
+.media-card:hover { transform: translateY(-3px); border-color: #ffc107; }
+.rating { color: #ffc107; font-weight: 700; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.auth-card { max-width: 470px; }
+.list-section { background: var(--surface); border: 1px solid #30343b; border-radius: 1rem; }
+.table { --bs-table-bg: transparent; }
+textarea { min-height: 110px; }
